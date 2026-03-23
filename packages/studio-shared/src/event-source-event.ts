@@ -3,6 +3,7 @@ import type {
 	CanUpdateSequencePropsResponse,
 	SequenceNodePath,
 } from './api-requests';
+import type {HotMiddlewareMessage} from './hot-middleware';
 import type {CompletedClientRender, RenderJob} from './render-job';
 
 export type EventSourceEvent =
@@ -52,4 +53,8 @@ export type EventSourceEvent =
 			fileName: string;
 			nodePath: SequenceNodePath;
 			result: CanUpdateSequencePropsResponse;
+	  }
+	| {
+			type: 'hmr';
+			hmrEvent: HotMiddlewareMessage;
 	  };
